@@ -1,0 +1,165 @@
+# Uni-API 同步配置
+
+# 同步设置
+sync:
+  # 模型重命名规则 (原始名称 -> 重命名后)
+  # 支持两种格式：
+  # 1. 精确匹配: "gpt-4o-2024-11-20": "gpt-4o"
+  # 2. 正则表达式 (以 ^ 开头): "^claude-.*-sonnet-\\d+": "claude-sonnet"
+  # 
+  # 原则：保留版本号，只去掉日期后缀和冗余信息
+  model_renames:
+    # === Claude 系列 ===
+    # 使用 Anthropic 官方命名格式: claude-版本-类型
+    # Claude 4.5
+    ^claude-sonnet-4-5-\d{8}: claude-4.5-sonnet
+    ^claude-sonnet-4-5-\d{8}-thinking: claude-4.5-sonnet-thinking
+    ^claude-opus-4-5-\d{8}: claude-4.5-opus
+    ^claude-opus-4-5-\d{8}-thinking: claude-4.5-opus-thinking
+    ^claude-haiku-4-5-\d{8}: claude-4.5-haiku
+    ^claude-haiku-4-5-\d{8}-thinking: claude-4.5-haiku-thinking
+    
+    # Claude 4
+    ^claude-sonnet-4-\d{8}: claude-4-sonnet
+    ^claude-sonnet-4-\d{8}-thinking: claude-4-sonnet-thinking
+    
+
+    # === DeepSeek 系列 ===
+    # 保留小版本号，去掉后缀
+    ^deepseek-v3\.1-.*: deepseek-v3.1
+    ^deepseek-v3\.2-.*: deepseek-v3.2
+    ^deepseek-r1-\d{4}: deepseek-r1-0528
+    
+    # === Qwen 系列 (ModelScope 格式) ===
+    # 保留参数规模，简化名称
+    # Qwen3 大模型
+    ^Qwen/Qwen3-235B-A22B-Instruct-\d+: qwen3-235b-instruct
+    ^Qwen/Qwen3-235B-A22B-Thinking-\d+: qwen3-235b-thinking
+    ^Qwen/Qwen3-30B-A3B-Thinking-\d+: qwen3-30b-thinking
+    ^Qwen/Qwen3-Next-80B-A3B-Instruct: qwen3-next-80b-instruct
+    ^Qwen/Qwen3-Next-80B-A3B-Thinking: qwen3-next-80b-thinking
+    
+    # Qwen3 标准系列 (保留参数规模)
+    ^Qwen/Qwen3-(\d+)B$: qwen3-\1b
+    ^Qwen/Qwen3-(\d+\.\d+)B$: qwen3-\1b
+    
+    # Qwen3 Coder
+    ^Qwen/Qwen3-Coder-30B-A3B-Instruct: qwen3-coder-30b
+    ^Qwen/Qwen3-Coder-480B-A35B-Instruct: qwen3-coder-480b
+    
+    
+    # === Ollama 格式 (带冒号的) ===
+    # 保留参数规模
+    ^qwen3-vl:235b-instruct: qwen3-vl-235b
+    ^qwen3-vl:235b: qwen3-vl-235b
+    ^qwen3-coder:480b: qwen3-coder-480b
+    ^qwen3-next:80b: qwen3-next-80b
+    ^deepseek-v3\.1:671b: deepseek-v3.1-671b
+    ^deepseek-v3\.2$: deepseek-v3.2
+    ^kimi-k2:1t: kimi-k2-1t
+    ^gpt-oss:120b: gpt-oss-120b
+    ^gpt-oss:20b: gpt-oss-20b
+
+    
+    # === Gemini 系列 ===
+    # 保留版本号，去掉后缀
+    ^gemini-3-pro-image-preview: gemini-3-pro-image
+    ^gemini-3-pro-preview: gemini-3-pro
+    ^gemini-3-pro-high: gemini-3-pro-high
+    ^gemini-3-pro-low: gemini-3-pro-low
+    ^gemini-2\.5-flash-image: gemini-2.5-flash-image
+    ^gemini-2\.5-flash-lite: gemini-2.5-flash-lite
+    ^gemini-2\.5-flash$: gemini-2.5-flash
+    ^gemini-2\.5-pro-1m: gemini-2.5-pro-1m
+    ^gemini-2\.5-pro$: gemini-2.5-pro
+    ^gemini-2\.0-flash: gemini-2.0-flash
+    ^gemini-flash-latest: gemini-flash-latest
+    
+    # === GLM 系列 ===
+    # 保留版本号
+    ^GLM-4\.5-Air: glm-4.5-air
+    ^GLM-4\.5V: glm-4.5-vision
+    ^GLM-4\.5$: glm-4.5
+    ^GLM-4\.6$: glm-4.6
+    ^glm-4\.5-air: glm-4.5-air
+    ^glm-4\.5-flash: glm-4.5-flash
+    ^glm-4\.5-vision: glm-4.5-vision
+    ^glm-4\.5$: glm-4.5
+    ^glm-4\.6-vision: glm-4.6-vision
+    ^glm-4\.6$: glm-4.6
+    
+    # === Kimi 系列 ===
+    ^Kimi-K2-Thinking: kimi-k2-thinking
+    ^Kimi-K2-Instruct: kimi-k2-instruct
+    ^Kimi-K2$: kimi-k2
+    ^kimi-k2-thinking: kimi-k2-thinking
+    ^kimi-k2-fast: kimi-k2-fast
+    ^kimi-k2-auto: kimi-k2-auto
+    ^kimi-k2$: kimi-k2
+    
+    # === Grok 系列 ===
+    # 保留版本号
+    ^grok-4\.1-thinking: grok-4.1-thinking
+    ^grok-4\.1$: grok-4.1
+    ^grok-4-expert: grok-4-expert
+    ^grok-4-fast: grok-4-fast
+    ^grok-imagine-0\.9: grok-imagine-0.9
+    
+    # === GPT 系列 ===
+    # 保留版本号，去掉日期
+    ^gpt-5-\d+-\d+-\d+: gpt-5
+    ^gpt-5\.1$: gpt-5.1
+    ^gpt-5$: gpt-5
+    ^gpt-4\.1-mini: gpt-4.1-mini
+    ^gpt-4\.1-nano: gpt-4.1-nano
+    ^gpt-4o-\d+-\d+-\d+: gpt-4o
+    ^gpt-4o-mini-\d+-\d+-\d+: gpt-4o-mini
+    
+    # === DeepSeek AI (ModelScope 格式) ===
+    ^deepseek-ai/DeepSeek-R1-Distill-Llama-(\d+)B: deepseek-r1-distill-llama-\1b
+    ^deepseek-ai/DeepSeek-R1-Distill-Qwen-(\d+\.?\d*)B: deepseek-r1-distill-qwen-\1b
+    ^deepseek-ai/DeepSeek-R1-0528: deepseek-r1-0528
+    ^deepseek-ai/DeepSeek-V3\.1: deepseek-v3.1
+    ^deepseek-ai/DeepSeek-V3\.2-Exp: deepseek-v3.2-exp
+    ^deepseek-ai/DeepSeek-V3\.2: deepseek-v3.2
+    
+    # === Mistral 系列 (ModelScope 格式) ===
+    ^mistralai/Ministral-8B-Instruct-\d+: ministral-8b
+    ^mistralai/Mistral-Large-Instruct-\d+: mistral-large
+    ^mistralai/Mistral-Small-Instruct-\d+: mistral-small
+    
+    # === 其他模型 (ModelScope 格式) ===
+    # 保留关键信息
+    ^MiniMax/MiniMax-M1-80k: minimax-m1-80k
+    ^PaddlePaddle/ERNIE-4\.5-(\d+\.?\d*)B.*: ernie-4.5-\1b
+    ^PaddlePaddle/ERNIE-4\.5-VL-.*: ernie-4.5-vl
+    ^Shanghai_AI_Laboratory/Intern-S1-mini: intern-s1-mini
+    ^Shanghai_AI_Laboratory/Intern-S1$: intern-s1
+    ^OpenGVLab/InternVL3_5-241B-A28B: internvl-3.5-241b
+    ^stepfun-ai/step3: step-3
+    ^doubao-1-5-lite-32k-\d+: doubao-1.5-lite-32k
+
+  # 模型过滤（正则表达式，匹配的模型会被排除）
+  model_excludes:
+    - ".*-vision-preview$"
+
+# uni-api 配置
+uni_api:
+  config_path: ./api.yaml
+  backup_dir: ./backups
+  backup_keep_count: 10
+
+# 服务管理
+service:
+  container_name: uni-api
+  restart_command: "docker restart uni-api"
+  health_check_url: "http://localhost:8012/v1/models"
+  health_check_api_key: "${UNI_API_KEY}"
+  health_check_timeout: 30
+  health_check_retries: 3
+
+# Telegram 通知
+telegram:
+  enabled: true
+  bot_token: "${TELEGRAM_BOT_TOKEN}"
+  chat_id: "${TELEGRAM_CHAT_ID}"

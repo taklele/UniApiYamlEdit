@@ -1,0 +1,36 @@
+# uni-api 配置文件示例
+# 用于测试 sync 工具
+
+providers:
+  - provider: openai
+    base_url: https://api.openai.com/v1/chat/completions
+    api: sk-your-openai-api-key
+    model:
+      - gpt-4
+      - gpt-3.5-turbo
+
+  - provider: openrouter
+    base_url: https://openrouter.ai/api/v1/chat/completions
+    api: sk-or-your-openrouter-api-key
+    model:
+      - openai/gpt-4
+      - anthropic/claude-3-opus
+
+  - provider: deepseek
+    base_url: https://api.deepseek.com/v1/chat/completions
+    api: sk-your-deepseek-api-key
+    model:
+      - deepseek-chat
+      - deepseek-coder
+
+api_keys:
+  - api: sk-your-uni-api-key
+    model:
+      - openai/*
+      - openrouter/*
+      - deepseek/*
+
+preferences:
+  model_timeout:
+    default: 100
+  cooldown_period: 300
