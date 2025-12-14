@@ -1,0 +1,9 @@
+providers:
+  - provider: example_provider
+    base_url: https://api.example.com/v1/chat/completions
+    api: your-api-key-here
+    model:
+      - model-name-1: display-name-1
+      - model-name-2: display-name-2
+api_keys: []
+preferences: {}
