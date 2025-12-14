@@ -1,4 +1,5 @@
 .env
+api.yaml
 backups/
 __pycache__/
 *.pyc
